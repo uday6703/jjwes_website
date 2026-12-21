@@ -597,12 +597,13 @@
 
     /* Certificate Highlight */
     .certificate-highlight {
-      background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+      max-width: 980px;
+      background: linear-gradient(145deg, #fffdf7 0%, #fff5d9 100%);
       border-radius: var(--border-radius-xl);
-      padding: 2rem;
-      margin: 2rem;
-      box-shadow: var(--shadow-3);
-      border: 2px solid #ffc107;
+      padding: clamp(1.25rem, 4vw, 2.75rem);
+      margin: 3rem auto;
+      box-shadow: 0 18px 48px rgba(77, 59, 15, .13);
+      border: 1px solid #f0d681;
       position: relative;
       overflow: hidden;
     }
@@ -619,9 +620,14 @@
     }
 
     .certificate-highlight img {
-      max-width: 100%;
-      border-radius: var(--border-radius-lg);
-      box-shadow: var(--shadow-4);
+      display: block;
+      width: min(100%, 760px);
+      max-height: 620px;
+      object-fit: contain;
+      margin: 0 auto;
+      border: 8px solid #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(31, 41, 55, .2);
     }
 
     .certificate-badge {
@@ -637,6 +643,7 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       box-shadow: var(--shadow-2);
+      z-index: 1;
     }
 
     /* Programs Grid */
@@ -802,20 +809,35 @@
 
     /* Carousel Styling */
     .carousel-section {
-      padding: 2rem;
+      max-width: 1240px;
+      margin: 0 auto 3rem;
+      padding: 1.5rem clamp(1rem, 3vw, 2rem);
     }
 
     .carousel-section .carousel {
       border-radius: var(--border-radius-xl);
       overflow: hidden;
-      box-shadow: var(--shadow-4);
+      background: #10243b;
+      box-shadow: 0 18px 48px rgba(18, 40, 66, .2);
     }
 
     .carousel-section .carousel-item img {
       width: 100%;
-      height: 500px;
-      object-fit: cover;
+      height: clamp(280px, 48vw, 620px);
+      object-fit: contain;
+      background: #10243b;
     }
+
+    .carousel-section .carousel-indicators { margin-bottom: 1rem; }
+    .carousel-section .carousel-indicators li {
+      width: 9px;
+      height: 9px;
+      margin: 0 5px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .75);
+    }
+    .carousel-section .carousel-indicators li.active { background: #ffc107; transform: scale(1.2); }
 
     .carousel-section .carousel-control-prev,
     .carousel-section .carousel-control-next {
@@ -833,6 +855,85 @@
     .carousel-section .carousel-control-next-icon {
       filter: invert(1) grayscale(100);
     }
+
+    /* Pride of Hyderabad recognition */
+    .pride-award-section {
+      width: 100%;
+      padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+      background: linear-gradient(180deg, #f4f7fb 0%, #fff 100%);
+      overflow: hidden;
+    }
+
+    .pride-award-card {
+      width: min(100%, 960px);
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      text-align: center;
+      background: #fff;
+      border: 1px solid #e1e8f0;
+      border-radius: 24px;
+      box-shadow: 0 16px 48px rgba(26, 48, 76, .1);
+    }
+
+    .pride-award-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .55rem 1rem;
+      color: #79530b;
+      background: #fff4cf;
+      border: 1px solid #f1d783;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .pride-award-title {
+      margin: 1.2rem 0 .75rem;
+      color: #183b5c;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .pride-award-description {
+      max-width: 680px;
+      margin: 0 auto 1.75rem;
+      color: #5e6d7e;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .pride-award-image-frame {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: .6rem;
+      overflow: hidden;
+      background: #f3f5f8;
+      border: 1px solid #e4e9ef;
+      border-radius: 16px;
+    }
+
+    .pride-award-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 640px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .pride-award-caption {
+      margin: 1.25rem 0 0;
+      color: #64748b;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+
+    .pride-award-caption i { margin-right: .35rem; color: #d39412; }
 
     /* Beneficiaries Section */
     .beneficiaries-section {
@@ -1323,7 +1424,7 @@
       }
 
       .carousel-section .carousel-item img {
-        height: 300px;
+        height: clamp(240px, 62vw, 380px);
       }
 
       .about-card {
@@ -1341,8 +1442,8 @@
       }
 
       .certificate-highlight {
-        margin: 1rem;
-        padding: 1rem;
+        margin: 1.5rem 1rem;
+        padding: 1.25rem 1rem;
       }
 
       .carousel-section {
@@ -1638,7 +1739,7 @@
       </div>
     </section>
     <!-- Certificate Highlight -->
-    <div class="certificate-highlight" data-aos="zoom-in" data-aos-duration="600">
+    <section class="certificate-highlight" aria-label="Featured certification" data-aos="zoom-in" data-aos-duration="600">
       <span class="certificate-badge"><i class="fas fa-star"></i> Certified</span>
       <div class="text-center">
         <img src="images/Kalam_trust_certificate.jpeg" alt="APJ Abdul Kalam Trust Certificate" class="img-fluid">
@@ -1646,37 +1747,37 @@
           <i class="fas fa-certificate"></i> Recognized by APJ Abdul Kalam National Memorial Trust
         </p>
       </div>
-    </div>
+    </section>
 
     <!-- Image Carousel -->
-    <section class="carousel-section" data-aos="fade-up">
-      <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel">
+    <section class="carousel-section" aria-label="JJWES highlights and events" data-aos="fade-up">
+      <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel" data-interval="5000" data-pause="hover">
         <ol class="carousel-indicators">
           <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
           <li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
           <li data-target="#carouselExampleCaptions" data-slide-to="2"></li>
           <li data-target="#carouselExampleCaptions" data-slide-to="3"></li>
           <li data-target="#carouselExampleCaptions" data-slide-to="4"></li>
+          <li data-target="#carouselExampleCaptions" data-slide-to="5"></li>
         </ol>
         <div class="carousel-inner">
           <div class="carousel-item active">
-            <img src="images/pride_of_india_2.jpeg" class="d-block w-100" alt="JJWES Event 1">
+            <img src="images/pride_of_india_2.jpeg" class="d-block w-100" alt="JJWES receiving recognition at the Pride of India event">
           </div>
           <div class="carousel-item">
-          <div class="carousel-item active">
-            <img src="images/awards_1.jpg" class="d-block w-100" alt="JJWES Event 1">
+            <img src="images/awards_1.jpg" class="d-block w-100" alt="JJWES award and recognition">
           </div>
           <div class="carousel-item">
-            <img src="images/tailoring-carosel-1.jpg" class="d-block w-100" alt="JJWES Event 2">
+            <img src="images/tailoring-carosel-1.jpg" class="d-block w-100" alt="Women taking part in JJWES tailoring training">
           </div>
           <div class="carousel-item">
-            <img src="images/carosel-3.jpg" class="d-block w-100" alt="JJWES Event 3">
+            <img src="images/carosel-3.jpg" class="d-block w-100" alt="JJWES community programme">
           </div>
           <div class="carousel-item">
-            <img src="images/carosel-2.jpg" class="d-block w-100" alt="JJWES Event 4">
+            <img src="images/carosel-2.jpg" class="d-block w-100" alt="JJWES community event">
           </div>
           <div class="carousel-item">
-            <img src="images/10.jpeg" class="d-block w-100" alt="JJWES Event 5">
+            <img src="images/10.jpeg" class="d-block w-100" alt="JJWES programme participants">
           </div>
         </div>
         <a class="carousel-control-prev" href="#carouselExampleCaptions" role="button" data-slide="prev">
@@ -1689,7 +1790,25 @@
         </a>
       </div>
     </section>
-
+     <section class="pride-award-section" aria-labelledby="prideAwardHeading" data-aos="fade-up">
+      <div class="pride-award-card">
+        <span class="pride-award-label"><i class="fas fa-award"></i> Award & Recognition</span>
+        <h2 class="pride-award-title" id="prideAwardHeading">Pride of Hyderabad Award 2026</h2>
+        <p class="pride-award-description">
+          Jal-Jeevan and Women Empowerment Society is honoured with a Certificate of Appreciation
+          for its contribution to Social Impact &amp; Inclusion.  <br> The telangana Government Authorised Award for Hyderabad untold stories
+        </p>
+        <div class="pride-award-image-frame">
+          <img
+            src="images/pride_of_hyderabad_award.jpeg"
+            alt="Pride of Hyderabad Awards 2026 Certificate of Appreciation presented to Jal-Jeevan and Women Empowerment Society"
+            class="pride-award-image"
+            loading="lazy"
+          >
+        </div>
+        <p class="pride-award-caption"><i class="fas fa-medal"></i> Recognising commitment, leadership and positive social change</p>
+      </div>
+    </section>
     <!-- Programs Section -->
     <section class="section programs-section" style="background: linear-gradient(180deg, #f5f7fa 0%, #fff 100%);">
       <div class="container">
@@ -1942,7 +2061,7 @@
                          <li>🏆 Kalam Vishisht Seva Puraskar</li>
                          <li>🏆 Dr. B.R. Ambedkar Excellence Award</li>
                          <li>🏆 Chanakya National Leadership Excellence Award</li>
-                         <li>🏆Pride Of Hyderabad Award(Recognizing Social Impact and Inclusive Growth)</li>
+                         <li>🏆Pride Of Hyderabad Award(Recognizing Social Impact and Inclusive Growth) <br> The telangana Government Authorised Award for Hyderabad untold stories</li>
                         </ul>
                     </div>
                   </div>
