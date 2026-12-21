@@ -409,6 +409,56 @@
               .footer-contact p { justify-content: center; }
               .social-links { justify-content: center; }
             }
+
+            /* News and media archive */
+            body { background: #f5f7fb; color: #243247; }
+            .main-content > header {
+              position: relative;
+              overflow: hidden;
+              padding: clamp(3.5rem, 8vw, 6rem) 2rem !important;
+              background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.2), transparent 28%), linear-gradient(130deg, #12345a, #216a83) !important;
+              text-align: left !important;
+            }
+            .main-content > header::after {
+              content: "JJWES IN THE NEWS";
+              display: block;
+              margin-top: 1rem;
+              color: rgba(255,255,255,.82);
+              font-size: .78rem;
+              font-weight: 700;
+              letter-spacing: .2em;
+            }
+            .main-content > header h1 {
+              max-width: 760px;
+              font-size: clamp(2rem, 5vw, 3.5rem) !important;
+              font-weight: 750;
+              letter-spacing: -.035em;
+              line-height: 1.1;
+              text-shadow: none !important;
+            }
+            .news-archive { max-width: 1500px; padding-top: 2.5rem; padding-bottom: 3.5rem; }
+            .news-intro { max-width: 720px; margin: 0 auto 2rem; text-align: center; }
+            .news-intro h2 { color: #163a5c; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 750; }
+            .news-intro p { color: #66758a; margin: .65rem 0 0; line-height: 1.7; }
+            .news-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; margin: 0 !important; }
+            .news-grid > div { width: auto; max-width: none; padding: 0 !important; margin: 0 !important; min-width: 0; }
+            .news-grid .video-container {
+              height: 100%;
+              padding: .65rem !important;
+              border: 1px solid #e3e9f1 !important;
+              border-radius: 16px !important;
+              background: #fff;
+              box-shadow: 0 8px 24px rgba(24, 48, 75, .07) !important;
+              transition: transform .22s ease, box-shadow .22s ease;
+            }
+            .news-grid .video-container:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(24, 48, 75, .14) !important; }
+            .news-grid img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; border-radius: 10px !important; background: #f2f4f7; }
+            @media (max-width: 1050px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+            @media (max-width: 600px) {
+              .main-content > header { padding: 4.5rem 1.25rem 2.75rem !important; }
+              .news-archive { padding: 1.75rem 1rem 2.5rem; }
+              .news-grid { grid-template-columns: 1fr; gap: 1rem; }
+            }
         </style>
       
         <link rel="stylesheet" href="index.css">
@@ -568,8 +618,12 @@
     </header>
     
     <div class="">
-        <main class="container py-4">
-            <div class="row d-flex justify-content-center">
+        <main class="container news-archive">
+            <div class="news-intro">
+              <h2>Stories, recognition &amp; community impact</h2>
+              <p>A collection of newspaper features and media coverage documenting the work of Jal-Jeevan and Women Empowerment Society.</p>
+            </div>
+            <div class="row news-grid">
 
               <!-- <div class="col-6 d-flex justify-content-center">
                 <div class="video-container p-2 border rounded shadow-sm bg-white">
@@ -578,7 +632,32 @@
               </div> -->
               <div class="col-6 d-flex justify-content-center">
                 <div class="video-container p-2 border rounded shadow-sm bg-white">
+                  <img src="images/pride_india_news_1.jpeg" class="img-fluid rounded mx-auto d-block" />
+                </div>
+              </div>
+              <div class="col-6 d-flex justify-content-center">
+                <div class="video-container p-2 border rounded shadow-sm bg-white">
                   <img src="images/Hellenkiller_news-1.jpg" class="img-fluid rounded mx-auto d-block" />
+                </div>
+              </div>
+              <div class="col-6 d-flex justify-content-center">
+                <div class="video-container p-2 border rounded shadow-sm bg-white">
+                  <img src="images/Hellenkiller_news-2.jpg" class="img-fluid rounded mx-auto d-block" />
+                </div>
+              </div>
+              <div class="col-6 d-flex justify-content-center">
+                <div class="video-container p-2 border rounded shadow-sm bg-white">
+                  <img src="images/Hellenkiller_news-3.jpg" class="img-fluid rounded mx-auto d-block" />
+                </div>
+              </div>
+              <div class="col-6 d-flex justify-content-center">
+                <div class="video-container p-2 border rounded shadow-sm bg-white">
+                  <img src="images/Hellenkiller_news-4.jpg" class="img-fluid rounded mx-auto d-block" />
+                </div>
+              </div>
+              <div class="col-6 d-flex justify-content-center">
+                <div class="video-container p-2 border rounded shadow-sm bg-white">
+                  <img src="images/Hellenkiller_news-5.jpg" class="img-fluid rounded mx-auto d-block" />
                 </div>
               </div>
 
@@ -981,6 +1060,7 @@
                          <li>🏆 Kalam Vishisht Seva Puraskar</li>
                          <li>🏆 Dr. B.R. Ambedkar Excellence Award</li>
                          <li>🏆 Chanakya National Leadership Excellence Award</li>
+                         <li>🏆Pride Of Hyderabad Award(Recognizing Social Impact and Inclusive Growth)</li>
                         </ul>
                     </div>
                   </div>
